@@ -7,20 +7,23 @@ SimpleDate::SimpleDate(int day, int month, int year)
     , month_(month)
     , year_(year)
 {
-    // TODO: Dodaj walidację niezmienników
+    if (year < 1900 || month < 1 || month > 12 || day < 1 || day > 31)
+        throw std::invalid_argument("Invalid date");
 }
 
 void SimpleDate::set_month(int month)
 {
-    // TODO: Dodaj walidację miesiąca
+    if (month < 1 || month > 12)
+        throw std::invalid_argument("Invalid month");
+
     month_ = month;
 }
 
-NotificationService::NotificationService()
-{ }
+NotificationService::NotificationService(ILogger& logger) : logger_(logger)
+{
+}
 
 void NotificationService::send_alert(const std::string& user)
 {
-    // TODO: Zaloguj wysłanie alertu
-    (void)user;
+    logger_.log("Sent alert to: " + user);
 }

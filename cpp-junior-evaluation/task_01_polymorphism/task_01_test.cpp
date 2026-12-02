@@ -11,16 +11,17 @@ using namespace Solution;
 
 TEST(PolymorphismTest, CalculatesTotalAreaCorrectly)
 {
-    // TODO:Create a vector of shapes
-    // Add Rectangle(4.0, 5.0) to the vector
-    // Add Circle(1.0) to the vector
+    std::vector<std::unique_ptr<Shape>> shapes;
+    shapes.push_back(std::make_unique<Rectangle>(4.0, 5.0));
+    shapes.push_back(std::make_unique<Circle>(1.0));
 
-    EXPECT_NEAR(total_area(/*shapes*/), 23.14159265, 1e-5);
+    EXPECT_NEAR(total_area(shapes), 23.14159265, 1e-5);
 }
 
 TEST(PolymorphismTest, EmptyVectorReturnsZero)
 {
-    // TODO: Create an empty vector of shapes
+    std::vector<std::unique_ptr<Shape>> shapes;
     
-    EXPECT_DOUBLE_EQ(total_area(/* TODO: pass the vector of shapes */), 0.0);
+    EXPECT_DOUBLE_EQ(total_area(shapes), 0.0);
 }
+

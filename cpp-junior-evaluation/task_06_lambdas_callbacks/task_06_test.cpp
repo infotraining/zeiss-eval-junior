@@ -38,7 +38,7 @@ TEST(LambdasCallbacksTest, DispatcherNotifiesAllSubscribers)
     auto device = std::make_unique<Device>();
 
     // subscribe device to dispatcher and call use() method when an event is emitted
-    // TODO
+    dispatcher.subscribe([&device](int code) { device->use(code); });
 
     dispatcher.emit(5);
     dispatcher.emit(10);

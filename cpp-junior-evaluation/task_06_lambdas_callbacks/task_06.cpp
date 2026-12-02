@@ -3,14 +3,28 @@
 #include <iterator>
 
 std::vector<int> filter_above_threshold(const std::vector<int>& data, int threshold) {
-    // TODO: Użyj lambdy przechwytującej threshold przez wartość
-    return {};
+    auto is_above = [threshold](int value) {
+        return value > threshold;
+    };
+
+    std::vector<int> above_threshold;
+    for (int value : data)
+    {
+        if (is_above(value))
+            above_threshold.emplace_back(value);
+    }
+    return above_threshold;
 }
 
 void EventDispatcher::subscribe(std::function<void(int)> callback) {
-    // TODO: Dodaj callback do listeners_
+    if (callback)
+        callbacks_.push_back(callback);
 }
 
 void EventDispatcher::emit(int eventCode) const {
-    // TODO: Wywołaj wszystkie zarejestrowane callbacki
+    for (const auto& callback : callbacks_)
+    {
+        if (callback)
+            callback(eventCode);
+    }
 }

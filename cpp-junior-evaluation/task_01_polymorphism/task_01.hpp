@@ -4,17 +4,43 @@
 
 class Shape
 {
-    // TODO:
+public:
+    virtual double area() const = 0;
+    virtual ~Shape() = default;
 };
 
-class Circle
+class Circle : public Shape
 {
-    // TODO:
+private:
+    double radius;
+
+public:
+    explicit Circle(double radius)
+        : radius(radius)
+    { }
+
+    double area() const override
+    {
+        return 3.14 * radius * radius;
+    }
 };
 
-class Rectangle
+class Rectangle : public Shape
 {
-    // TODO:
+private:
+    double width;
+    double height;
+
+public:
+    explicit Rectangle(double width, double height)
+        : width(width)
+        , height(height)
+    { }
+
+    double area() const override
+    {
+        return width * height;
+    }
 };
 
-double total_area(/* TODO */);
+double total_area(std::vector<std::unique_ptr<Shape>>& shapes){ }

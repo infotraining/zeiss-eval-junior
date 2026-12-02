@@ -17,9 +17,19 @@ private:
     int year_;
 };
 
+class ILogger
+{
+public:
+    virtual ~ILogger() = default;
+    virtual void log(const std::string& message) = 0;
+};
+
 class NotificationService
 {
 public:
-    explicit NotificationService();
+    explicit NotificationService(ILogger& logger);
     void send_alert(const std::string& user);
+
+private:
+    ILogger& logger_;
 };

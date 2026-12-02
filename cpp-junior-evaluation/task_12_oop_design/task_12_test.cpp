@@ -18,14 +18,24 @@ TEST(OopDesignTest, DateEnforcesInvariants)
     EXPECT_EQ(d.month(), 6);
 }
 
+namespace
+{
+    class MockLogger : public ILogger
+    {
+    public:
+        std::string current_message;
+
+        void log(const std::string& message) override
+        {
+            current_message = message;
+        }
+    };
+}
 TEST(OopDesignTest, NotificationServiceUsesComposition)
 {
-    FAIL() << "This test requires the solution implementation.";
+    MockLogger mock_logger;
+    NotificationService service(mock_logger);
+    service.send_alert("admin");
 
-    // TODO: Implement test that uses mock to verify that NotificationService.send_alert calls the logger correctly
-
-    // NotificationService service;
-    // service.send_alert("admin");
-
-    // EXPECT_EQ(mock_logger.last_message, "Alert sent to: admin"); // uncomment this line
+    EXPECT_EQ(mock_logger.current_message, "Sent alert to: admin");
 }
